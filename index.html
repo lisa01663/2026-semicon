@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盟立自動化 - 2026 SEMICON Taiwan 智造未來特輯</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+   <style>
+       @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        :root {
+            --mirle-blue: #0056b3;
+            --mirle-deep: #020617;
+            --mirle-accent: #3b82f6;
+        }
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        .mirle-dark-bg { background-color: var(--mirle-deep); }
+        
+        .hero-bg { 
+            background-image: linear-gradient(to bottom, rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.95)), 
+                              url('https://raw.githubusercontent.com/lisa01663/TEST/refs/heads/main/cover1.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gradient-overlay { background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 50%); }
+        .card-hover:hover { transform: translateY(-5px); background-color: rgba(255, 255, 255, 0.05); transition: all 0.3s ease; }
+        .btn-mirle { background-color: var(--mirle-blue); color: white; transition: all 0.2s; }
+        .btn-mirle:hover { background-color: #004494; filter: brightness(1.1); }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+
+        .aspect-video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 1.5rem; }
+        .aspect-video-container iframe, .aspect-video-container .video-placeholder { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 1.5rem; 
+        }
+
+        /* --- 廠商 LOGO 區塊 --- */
+           .partner-grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .partner-item { display: flex; flex-direction: column; align-items: center; width: 180px; }
+        .partner-card {
+            background-color: #f3f4f6;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+        .partner-item:hover .partner-card {
+            background-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px 2px rgba(59, 130, 246, 0.6);
+            border-color: var(--mirle-accent);
+        }
+        .partner-logo-img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        .partner-item:hover .partner-logo-img { transform: scale(1.05); }
+        .partner-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--mirle-accent);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: 0.75rem;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .partner-item:hover .partner-name { opacity: 1; transform: translateY(0); }
+        /* --- 視覺效果強化：現場特別活動卡片 --- */
+        .event-card {
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(2, 6, 23, 1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .event-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+        }
+        .event-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .gift-shine {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+        .gift-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            transition: 0.75s;
+            z-index: 10;
+        }
+        .event-card:hover .gift-shine::before {
+            left: 150%;
+        }
+        /* 標籤樣式：圓角、藍色漸層、支援文字置中定位 */
+        .badge-limited {
+            background: linear-gradient(to right, #3b82f6, #0056b3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-logo-responsive {
+            filter: brightness(0) invert(1);
+            height: 30px;
+            width: auto;
+            max-width: 100%;
+        }
+        @media (min-width: 1024px) {
+            .nav-logo-responsive {
+                position: relative;
+                left: -60px;
+            }
+        }
+           /* 交通導引卡片 */
+        .traffic-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .traffic-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(8px);
+        }
+
+        .nav-logo-responsive {
+            filter: brightness(0) invert(1);
+            height: 30px;
+            width: auto;
+            max-width: 100%;
+        }
+        @media (min-width: 1024px) {
+            .nav-logo-responsive {
+                position: relative;
+                left: -60px;
+            }
+        }
+        /* --- 新增：科技光暈分隔線 --- */
+        .glow-divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent 0%, var(--mirle-accent) 50%, transparent 100%);
+            opacity: 0.6;
+            margin: 3rem 0;
+        }
+
+        .nav-logo-responsive {
+            filter: brightness(0) invert(1);
+            height: 25px;
+            width: auto;
+            max-width: 100%;
+        }
+        @media (min-width: 1024px) {
+            .nav-logo-responsive {
+                position: relative;
+                left: -60px;
+            }
+        }
+    </style>
+</head>
+<body class="mirle-dark-bg text-gray-200">
+
+       <!-- Header & Navigation (優化手機版擁擠感) -->
+    <nav class="fixed w-full z-50 bg-[#020617]/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-14 md:h-16 items-center">
+                <div class="flex items-center shrink-0">
+                    <img src="https://www.mirle.com.tw/images/logo.svg" 
+                         alt="MIRLE Logo" 
+                         data-t-src="logo_img"
+                         class="nav-logo-responsive">
+                </div>
+                
+                <div class="flex items-center gap-2 md:gap-8">
+                    <!-- 桌面版連結 -->
+                    <div class="hidden lg:flex space-x-6 items-center text-sm font-medium">
+                        <a href="#highlights" class="hover:text-blue-400 transition" data-t="nav_highlights">年度亮點</a>
+                        <a href="#solutions" class="hover:text-blue-400 transition" data-t="nav_solutions">解決方案</a>
+                        <a href="#partners" class="hover:text-blue-400 transition" data-t="nav_partners">合展廠商</a>
+                        <a href="#info" class="hover:text-blue-400 transition" data-t="nav_info">展位資訊</a>
+                    </div>
+
+                    <!-- 語系切換：縮小間距 -->
+                    <div class="flex items-center gap-1 border-l border-white/20 pl-2 md:pl-8">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-400"></i>
+                        <select id="langSelect" onchange="switchLanguage(this.value)" class="bg-transparent text-white md:text-sm focus:outline-none cursor-pointer outline-none">
+                            <option value="zh"class="bg-slate-900">繁中</option>
+                            <option value="en"class="bg-slate-900">EN</option>
+                        </select>
+                    </div>
+
+                    <!-- 按鈕：手機版縮小字體與內距 -->
+                    <a href="https://www.mirle.com.tw/document-detail/0/Catalog/" 
+                       target="_blank" 
+                       data-t-href="catalog_url"
+                       class="btn-mirle px-2.5 md:px-5 py-1.5 rounded-full md:text-sm font-bold flex items-center justify-center transition-all whitespace-nowrap" 
+                       data-t="btn_download">型錄下載</a>
+            </div>
+        </div>
+    </nav>
+
+      <!-- Hero Section (優化手機版文字比例與間距) -->
+    <header class="relative pt-32 pb-24 md:pt-40 md:pb-32 hero-bg overflow-hidden text-center">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="inline-block px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 md:text-sm mb-6 md:mb-8 animate-pulse">
+                SEMICON Taiwan 2026 | <span data-t="hero_location">台北南港展覽館一館4F</span>
+            </div>
+            
+            <!-- 標題手機版縮小 -->
+            <h1 class="text-5xl md:text-7xl font-black mb-4 md:mb-6 leading-tight text-white px-2">
+                <span data-t="hero_title_1">智造未來</span><br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600" data-t="hero_title_2">半導體整廠自動化</span>
+            </h1>
+            
+            <!-- 描述文字手機版縮小並增加行高 -->
+            <p class="text-gray-400 max-w-3xl mx-auto mb-10 text-sm md:text-xl leading-relaxed px-4" data-t="hero_desc">
+                盟立集團將於SEMICON Taiwan 2026重磅展出「智能製造再升級──AI智能自動化應用在半導體」為主軸的創新解決方案。
+            </p>
+            
+            <!-- 倒數計時區：手機版縮小數字 -->
+            <div class="inline-block mb-10 bg-white/5 backdrop-blur-sm border border-white/10 p-0.5 md:p-1 rounded-[2rem] md:rounded-[2.5rem] shadow-2xl">
+                <div class="px-6 py-5 md:px-10 md:py-8">
+                    <div class="flex justify-center gap-5 md:gap-12 mb-5">
+                        <div class="text-center">
+                            <span id="days" class="text-4xl md:text-5xl font-bold text-white block">--</span>
+                            <span class="text-sm uppercase text-gray-500 tracking-widest mt-1" data-t="time_days">天數</span>
+                        </div>
+                        <div class="text-center border-l border-white/10 pl-5 md:pl-12">
+                            <span id="hours" class="text-4xl md:text-5xl font-bold text-white block">--</span>
+                            <span class="text-sm uppercase text-gray-500 tracking-widest mt-1" data-t="time_hours">時</span>
+                        </div>
+                        <div class="text-center border-l border-white/10 pl-5 md:pl-12">
+                            <span id="mins" class="text-4xl md:text-5xl font-bold text-white block">--</span>
+                            <span class="text-sm uppercase text-gray-500 tracking-widest mt-1" data-t="time_mins">分</span>
+                        </div>
+                        <div class="text-center border-l border-white/10 pl-5 md:pl-12">
+                            <span id="secs" class="text-4xl md:text-5xl font-bold text-blue-500 block">--</span>
+                            <span class="text-sm uppercase text-gray-500 tracking-widest mt-1" data-t="time_secs">秒</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 pt-5 border-t border-white/10 md:text-sm font-medium">
+                        <div class="flex items-center gap-1.5 text-gray-300">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span>2026/09/02 - 09/04</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-gray-300">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span data-t="hero_location_short">南港展覽館一館4F</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-white bg-blue-600/80 px-2 py-0.5 rounded-md">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                            <span data-t="hero_booth_no">攤位：N0676</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-6">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=SEMICON+Taiwan+2026+-+MIRLE+Booth:N0676&dates=20260902T020000Z/20260904T090000Z&details=Welcome+to+visit+Mirle+Group+at+Nangang+Exhibition+Center+Hall+1&location=Taipei+Nangang+Exhibition+Center+Hall+1" target="_blank" class="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i> <span data-t="btn_calendar">加入日曆</span>
+                </a>
+                <a href="https://www.semicontaiwan.org/" target="_blank" class="border border-white/20 text-white px-6 py-3 rounded-xl font-bold hover:bg-white/5 transition flex items-center justify-center gap-2 text-sm">
+                    <span data-t="btn_expo">大會觀展預約</span> <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute inset-0 gradient-overlay pointer-events-none"></div>
+    </header>
+
+      <!-- 展覽亮點 -->
+    <section id="highlights" class="py-12 max-w-7xl mx-auto px-4 border-t border-white/5">
+        <!-- 2. 標題手機版置中修正 -->
+        <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 gap-6 text-center md:text-left">
+            <div>
+                <h2 class="text-3xl font-bold mb-3 text-white" data-t="highlights_title">2026 年度展覽亮點</h2>
+                <p class="text-gray-500" data-t="highlights_subtitle">現場實機動態演示，親身體驗自動化技術</p>
+            </div>
+            <div class="text-blue-400 font-mono text-sm bg-blue-500/10 px-4 py-2 rounded-lg border border-blue-500/20">
+                Booth: N0676, Hall 1
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white/5 p-0 rounded-3xl border border-white/10 card-hover overflow-hidden">
+                <img src="https://www.mirle.com.tw/upload/news_list_pic/twL_news_26A22_dbwMAARPWB.jpg" alt="Robot Dog" class="w-full h-48 object-cover">
+                <div class="p-6">
+                     <div class="flex items-center gap-2 text-orange-500 text-sm font-bold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+                        <span data-t="live_demo">LIVE: 每整點演示</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-white" data-t="h1_title">人形機器人&巡檢機器狗</h3>
+                    <p class="text-base text-gray-400 leading-relaxed mb-6" data-t="h1_desc">具備自主導航與熱顯像感測，適用於無塵室環境監控與異音偵測。</p>
+                </div>
+            </div>
+            <div class="bg-white/5 p-0 rounded-3xl border border-white/10 card-hover overflow-hidden">
+                <img src="https://www.mirle.com.tw/upload/news_b/twL_news_25I18_uIzJjga6iC.png" alt="AMR" class="w-full h-48 object-cover">
+                <div class="p-6">
+                     <div class="bg-blue-500/20 text-blue-400 text-xs px-3 py-1 rounded-full inline-block font-bold mb-2" data-t="tag_dynamic">實機動態展示</div>
+                    <h3 class="text-lg font-bold mb-3 text-white" data-t="h2_title">FOPLP EFEM</h3>
+                    <p class="text-base text-gray-400 leading-relaxed mb-6" data-t="h2_desc">次世代高精度晶圓搬運機器人，專為先進封裝製程設計的抗震穩定技術。</p>
+                   
+                </div>
+            </div>
+            <div class="bg-white/5 p-0 rounded-3xl border border-white/10 card-hover overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" alt="AI Platform" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="bg-purple-500/20 text-purple-400 text-xs px-3 py-1 rounded-full inline-block font-bold mb-2" data-t="tag_software">軟體互動區</div>
+                    <h3 class="text-lg font-bold mb-3 text-white" data-t="h3_title">AI 維運平台</h3>
+                    <p class="text-base text-gray-400 leading-relaxed mb-6" data-t="h3_desc">透過大數據分析實現預測性維護，有效降低非計畫性停機時間達 40%。</p>
+                    
+                </div>
+            </div>
+            <div class="bg-white/5 p-0 rounded-3xl border border-white/10 card-hover overflow-hidden">
+                <img src="https://www.mirle.com.tw/upload/news_b/twL_news_24D19_uqRelVmTy5.png" alt="Gearbox" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="bg-emerald-500/20 text-emerald-400 text-xs px-3 py-1 rounded-full inline-block font-bold mb-2" data-t="tag_component">核心組件展出</div>
+                    <h3 class="text-lg font-bold mb-3 text-white" data-t="h4_title">盟英減速機</h3>
+                    <p class="text-base text-gray-400 leading-relaxed mb-6" data-t="h4_desc">機器人關鍵零組件，MIT 自研高精度、高壽命運動控制核心。</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <!-- 解決方案 (影音穩定方案) -->
+    <section id="solutions" class="py-12 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-white" data-t="sol_main_title">全方位技術解決方案</h2>
+                <div class="flex justify-center gap-4 flex-wrap mt-10">
+                    <button onclick="switchTab('foplp')" class="sol-tab px-8 py-3 rounded-full border border-white/10 hover:border-blue-500 transition font-bold" id="tab-foplp" data-t="tab_foplp">先進封裝</button>
+                    <button onclick="switchTab('ai')" class="sol-tab px-8 py-3 rounded-full border border-white/10 hover:border-blue-500 transition font-bold" id="tab-ai" data-t="tab_ai">AI 智造</button>
+                    <button onclick="switchTab('robot')" class="sol-tab px-8 py-3 rounded-full border border-white/10 hover:border-blue-500 transition font-bold" id="tab-robot" data-t="tab_robot">機器人技術</button>
+                </div>
+            </div>
+            <div class="bg-white/5 rounded-[3rem] p-10 md:p-16 border border-white/5 relative overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h3 id="sol-title" class="text-3xl font-bold mb-8 text-blue-400">Loading...</h3>
+                        <p id="sol-desc" class="text-gray-400 leading-relaxed mb-10 text-lg">---</p>
+                        <ul id="sol-list" class="space-y-5 text-gray-300"></ul>
+                        
+                        <!-- 備援按鈕：確保嵌入失敗時客戶仍能觀看 -->
+                        <div class="mt-12">
+                            <a id="sol-external-link" href="#" target="_blank" class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-blue-400 transition group border-b border-white/20 pb-1">
+                                <span data-t="btn_watch_yt">前往 YouTube 觀看原始影片</span>
+                                <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 智能影音卡片容器 -->
+                    <div class="aspect-video-container" id="sol-media-container">
+                        <!-- 預覽圖層：防止嵌入錯誤導致 UI 破裂 -->
+                        <div id="video-placeholder" class="video-placeholder bg-slate-800 flex items-center justify-center cursor-pointer group" onclick="playVideo()">
+                            <img id="sol-thumb" src="" class="w-full h-full object-cover opacity-60 transition duration-500 group-hover:scale-105" alt="Preview">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/50 group-hover:scale-110 transition duration-300">
+                                    <i data-lucide="play" class="w-10 h-10 text-white fill-current"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-6 text-xs text-white/40 font-mono tracking-widest uppercase">Click to Load Experience</div>
+                        </div>
+                        <!-- 影音圖層：當點擊時才插入 -->
+                        <div id="iframe-container" class="hidden w-full h-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 合展廠商 LOGO 展示牆 (語系切換功能修正) -->
+      <section id="partners" class="pt-24 pb-2 border-t border-white/5 relative overflow-hidden text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-16 tracking-widest text-white uppercase" data-t="partners_title">盟立集團合展夥伴</h2>
+            <div class="partner-grid-container">
+                <div class="partner-item">
+                    <div class="partner-card"><img src="https://www.maindrive.com.tw/images/logo.png" alt="Main Drive" class="partner-logo-img"></div>
+                    <div class="partner-name" data-t="p1_name">盟英科技</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-card"><img src="https://www.hyetech.com.tw/site/themes/default/cht/images/logo.png" alt="HYE" class="partner-logo-img"></div>
+                    <div class="partner-name" data-t="p2_name">鏵友益科技</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-card"><img src="https://raw.githubusercontent.com/lisa01663/TEST/refs/heads/main/tansimo-color.png" alt="Tansimo" class="partner-logo-img"></div>
+                    <div class="partner-name" data-t="p3_name">鞍新盟機器人</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-card"><img src="https://www.origtek.com/img/logos/logo.png" alt="Origtek" class="partner-logo-img"></div>
+                    <div class="partner-name" data-t="p4_name">元赫科技</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-card"><img src="https://static.104.com.tw/b_profile/cust_picture/7992/130000000167992/logo.jpg?v=20260105135547" alt="7ADrones" class="partner-logo-img"></div>
+                    <div class="partner-name" data-t="p5_name">新樂飛無人機</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 參展資訊 (重構排版以符合示意圖) -->
+    <section id="info" class="py-24 max-w-7xl mx-auto px-4">
+
+         <!-- 上層：光暈分隔線 (圖一標示處) -->
+        <div class="glow-divider mb-12"></div>
+
+
+        <!-- 上層：資訊與形象圖 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 lg:gap-16 text-white">
+            <div class="md:w-5/12 shrink-0">
+            <div>
+                <h2 class="text-4xl font-bold mb-10 text-white" data-t="info_boothtitle">盟立參展資訊</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-blue-600/20 text-blue-500 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <p class="font-bold text-xl text-white" data-t="info_location_name">台北南港展覽館一館4F</p>
+                            <p class="text-gray-500" data-t="info_address">115 台北市南港區經貿二路 1 號</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-blue-600/20 text-blue-500 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="calendar"></i></div>
+                        <div>
+                            <p class="font-bold text-xl text-white">2026/09/02 - 09/04</p>
+                            <p class="text-gray-500" data-t="info_time">10:00 AM - 05:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-blue-600/20 text-blue-500 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="info"></i></div>
+                        <div>
+                            <p class="font-bold text-xl text-white" data-t="info_booth">攤位編號：N0676</p>
+                            <p class="text-gray-500" data-t="info_zone">歡迎蒞臨盟立集團攤位參觀！</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+           <div class="flex-1 relative w-full">
+            <div class="absolute -inset-6 bg-blue-500/10 blur-3xl rounded-full"></div>
+                <img src="https://raw.githubusercontent.com/lisa01663/TEST/refs/heads/main/2025%20%E5%8D%8A%E5%B0%8E%E9%AB%94%E5%B1%95_%E7%9B%9F%E7%AB%8B%E9%9B%86%E5%9C%98.jpg" alt="Exhibition Hall" class="relative z-10 w-full h-auto rounded-[2rem] border border-white/10 shadow-2xl" 
+                 style="aspect-ratio: 16 / 7; object-fit: cover; object-position: center;">
+            
+            </div>
+        </div>
+
+        <!-- 中層：光暈分隔線 (圖二標示處) -->
+        <div class="glow-divider my-20"></div>
+
+
+ <!-- 參展資訊 & 交通指南 -->
+    <section id="info" class="py-5 max-w-7xl mx-auto px-4 border-t border-white/5">
+        <h2 class="text-4xl font-bold mb-16 text-white text-center" data-t="info_title">南港展覽館 展館交通指南</h2>
+
+                <!-- 交通詳情 -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start text-left mb-20">
+            <div class="lg:col-span-5 rounded-[1.5rem] overflow-hidden border border-white/10 h-[300px] shadow-2xl relative group">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.3357559744877!2d121.61553561041396!3d25.05660673728927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442ab57f02092dd%3A0x87862fa2121f7e46!2z5Y-w5YyX5Y2X5riv5bGV6Ka96aSoMemkqA!5e0!3m2!1szh-TW!2stw!4v1773716785464" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="traffic-card p-6 rounded-2xl border flex flex-col gap-4">
+                    <div class="flex items-center gap-3"><i data-lucide="train" class="text-blue-400"></i><h5 class="font-bold text-white" data-t="info_mrt_title">捷運 (MRT)</h5></div>
+                    <p class="text-gray-400 text-sm" data-t="info_mrt_desc">板南線或文湖線至「南港展覽館站」，1 號出口步行 3 分鐘抵達。</p>
+                </div>
+                <div class="traffic-card p-6 rounded-2xl border flex flex-col gap-4">
+                    <div class="flex items-center gap-3"><i data-lucide="navigation" class="text-blue-400"></i><h5 class="font-bold text-white" data-t="info_HSR_title">高鐵/台鐵 (HSR/Train)</h5></div>
+                    <p class="text-gray-400 text-sm" data-t="info_HSR_desc">至「南港站」後轉乘捷運板南線往南港展覽館方向，僅需一站。</p>
+                </div>
+                <div class="traffic-card p-6 rounded-2xl border flex flex-col gap-4">
+                    <div class="flex items-center gap-3"><i data-lucide="bus" class="text-blue-400"></i><h5 class="font-bold text-white" data-t="info_bus_title">公車 & 接駁 (Bus)</h5></div>
+                    <p class="text-gray-400 text-sm" data-t="info_bus_desc">多路公車直達，展期大會提供免費接駁車往返各大核心樞紐。</p>
+                </div>
+                <div class="traffic-card p-6 rounded-2xl border flex flex-col gap-4">
+                    <div class="flex items-center gap-3"><i data-lucide="car" class="text-blue-400"></i><h5 class="font-bold text-white" data-t="info_parking_title">自行開車 (Parking)</h5></div>
+                    <p class="text-gray-400 text-xs" data-t="info_driving_desc">國道1號東湖/內湖交流道下；國道3號新台五路交流道下。展館提供800個停車位。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 展場活動區塊：修正標籤位置至底部置中 -->
+        <div class="event-card group mt-20 p-8 md:p-14 rounded-[2rem] flex flex-col md:flex-row gap-12 items-center w-full text-left shadow-inner">
+            <div class="md:w-1/3 shrink-0 flex flex-col items-center relative">
+                <!-- 贈品圖片區 -->
+                <div class="gift-shine aspect-square bg-slate-900 border border-white/10 shadow-2xl card-hover w-full relative">
+                    <img src="https://raw.githubusercontent.com/lisa01663/TEST/refs/heads/main/Gift1.jpg" alt="Special Gift" class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-110">
+                    
+                    <!-- 調整點：圓角藍色標籤移動至底部置中位置 -->
+                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-full px-4 flex justify-center">
+                        <span class="badge-limited text-[20px] text-white font-bold px-5 py-2 rounded-full tracking-widest uppercase border border-white/20 whitespace-nowrap" data-t="tag_limited">數量有限，送完為止</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活動文字 -->
+            <div class="flex-1 relative z-10">
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold tracking-widest" data-t="event_date_badge">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Semicon展會限定
+                </div>
+                <h4 class="font-bold text-white mb-6 text-3xl md:text-4xl leading-tight" data-t="promo_title">9/02-9/04 展會限定禮</h4>
+                <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-2xl" data-t="promo_desc">
+                    於展會期間參觀盟立展位，完成問卷答題並獲得 80 分以上，即可至服務台兌換限量<span class="text-blue-400 font-bold">「盟立品牌旅行盥洗包」</span>！
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shrink-0">1</div>
+                        <span class="text-sm text-gray-300 font-medium" data-t="step_1">參觀盟立攤位</span>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shrink-0">2</div>
+                        <span class="text-sm text-gray-300 font-medium" data-t="step_2">掃描現場問卷連結</span>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shrink-0">3</div>
+                        <span class="text-sm text-gray-300 font-medium" data-t="step_3">完成條件領取好禮</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+      <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 text-center">
+        <div class="flex justify-center mb-6">
+            <!-- 頁尾 LOGO 也加上 data-t-src -->
+            <img src="https://www.mirle.com.tw/images/logo.svg" 
+                 alt="MIRLE Logo Footer" 
+                 data-t-src="logo_img"
+                 class="h-6 opacity-100" 
+                 style="filter: brightness(0) invert(1);">
+        </div>
+            <p class="text-gray-600 text-sm">Copyright © 盟立集團. All rights reserved.</p>
+        </div>
+    </footer>
+
+   <!-- 型錄下載 Modal (保留以供未來其他功能使用，但主按鈕已改為直連) -->
+    <div id="downloadModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onclick="toggleModal('downloadModal')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-900 w-full max-w-md p-10 rounded-[2.5rem] border border-white/10 shadow-3xl">
+            <h3 class="text-2xl font-bold mb-3 text-white" data-t="modal_title">下載集團型錄</h3>
+            <p class="text-gray-500 mb-8" data-t="modal_desc">請填寫基本資料，我們將立即發送手冊至您的信箱。</p>
+            <form onsubmit="handleSubmit(event)" class="space-y-5">
+                <input required type="text" placeholder="您的姓名" data-t-placeholder="p_name" class="w-full px-5 py-4 rounded-2xl">
+                <input required type="email" placeholder="公司電子郵件" data-t-placeholder="p_email" class="w-full px-5 py-4 rounded-2xl">
+                <button type="submit" class="w-full btn-mirle py-4 rounded-2xl font-bold text-lg" data-t="btn_submit">確認提交</button>
+            </form>
+            <div id="successMsg" class="hidden mt-6 p-4 bg-blue-500/20 text-blue-400 text-sm rounded-xl text-center border border-blue-500/30" data-t="msg_success">
+                發送成功！
+            </div>
+        </div>
+    </div>
+
+
+      <script>
+        const translations = {
+           zh: {
+                nav_highlights: "年度亮點", nav_solutions: "解決方案", nav_partners: "合展廠商", nav_info: "展位資訊", btn_download: "集團型錄下載",
+                logo_img: "https://www.mirle.com.tw/images/logo.svg",
+                catalog_url: "https://www.mirle.com.tw/document-detail/0/Catalog/",
+                hero_location: "台北南港展覽館一館4F", hero_title_1: "智造未來", hero_title_2: "半導體整廠自動化",
+                hero_desc: "盟立集團將於SEMICON Taiwan 2026重磅展出「智能製造再升級──AI智能自動化應用在半導體」為主軸的創新解決方案，全方位展現在先進封裝自動化、虛實整合平台、智慧維運與AI終端應用的整合應用實力。",
+                hero_location_short: "台北南港展覽館一館4F", hero_booth_no: "盟立攤位：N0676",
+                time_days: "天數", time_hours: "時", time_mins: "分", time_secs: "秒", btn_calendar: "加到 Google 日曆", btn_expo: "大會觀展預約",
+                highlights_title: "2026 年度展覽亮點", highlights_subtitle: "現場實機動態演示，親身體驗自動化技術", info_booth_short: "攤位編號：N0676, Hall 1",
+                h1_title: "巡檢機器狗", h1_desc: "具備自主導航與熱顯像感測，適用於無塵室環境監控與異音偵測。",
+                h2_title: "FOPLP EFEM", h2_desc: "次世代高精度晶圓搬運機器人，專為先進封裝製程設計的抗震穩定技術。",
+                h3_title: "AI 維運平台", h3_desc: "透過大數據分析實現預測性維護，有效降低非計畫性停機時間達 40%。",
+                h4_title: "盟英減速機", h4_desc: "機器人關鍵零組件，MIT 自研高精度、高壽命運動控制核心。",
+                live_demo: "LIVE: 每整點演示", tag_dynamic: "實機動態展示", tag_software: "軟體互動區", tag_component: "核心組件展出",
+                sol_main_title: "全方位技術解決方案", tab_foplp: "先進封裝", tab_ai: "AI 智造", tab_robot: "機器人技術", btn_watch_yt: "前往 YouTube 觀看原始影片",
+                partners_title: "盟立集團合展夥伴", p1_name: "盟英科技", p2_name: "鏵友益科技", p3_name: "鞍新盟機器人", p4_name: "元赫科技", p5_name: "新樂飛無人機",
+                info_boothtitle: "盟立參展資訊",info_title: "南港展覽館 展館交通指南", info_location_name: "台北南港展覽館一館4F", info_address: "115 台北市南港區經貿二路 1 號", info_time: "2026/09/02 - 09/04", info_booth: "攤位編號：N0676", info_zone: "歡迎蒞臨盟立集團攤位參觀！",
+                info_map_label: "LOCATION", info_map_name: "台北南港展覽館 1 館",
+                info_mrt_title: "捷運 (MRT)", info_mrt_desc: "板南線或文湖線至「南港展覽館站」，1 號出口步行 3 分鐘抵達一館。",
+                info_HSR_title: "高鐵/台鐵 (HSR/Train)", info_HSR_desc: "至「南港站」後轉乘捷運板南線往南港展覽館方向，僅需一站距離。",
+                info_bus_title: "公車 & 接駁 (Bus)", info_bus_desc: "多路公車直達，展期大會提供免費接駁車往返各大交通樞紐。",
+                info_parking_title: "自行開車 (Parking)", info_driving_desc: "國道1號東湖/內湖交流道下；國道3號新台五路交流道下。展館提供800個停車位。",
+                event_date_badge: "Semicon 展會限定", promo_title: "9/02-9/04 展會限定禮", promo_desc: "於展會期間參觀盟立展位，完成問卷答題並獲得 80 分以上，即可至服務台兌換限量「盟立品牌旅行盥洗包」！",
+                tag_limited: "數量有限，送完為止", step_1: "參觀盟立攤位", step_2: "掃描問卷連結", step_3: "領取限量好禮"
+            },
+            en: {
+                nav_highlights: "Highlights", nav_solutions: "Solutions", nav_partners: "Partners", nav_info: "Expo Info", btn_download: "Catalog",
+                logo_img: "https://www.mirle.com.tw/en/images/logo.png", 
+                catalog_url: "https://www.mirle.com.tw/download/0/M2026/", // 示意英文版連結
+                hero_location: "Taipei Nangang Hall 1, 4F", hero_title_1: "Smart Future", hero_title_2: "Semiconductor Automation",
+                hero_desc: "Mirle Group will showcase innovation solutions themed 'Intelligent Manufacturing Upgrade - AI in Semiconductors' at SEMICON Taiwan 2026.",
+                hero_location_short: "Taipei Nangang Hall 1, 4F", hero_booth_no: "Booth No.: N0676",
+                time_days: "Days", time_hours: "Hrs", time_mins: "Mins", time_secs: "Secs", btn_calendar: "Add to Calendar", btn_expo: "Register Now",
+                highlights_title: "2026 Exhibition Highlights", highlights_subtitle: "Live demonstrations of cutting-edge automation technologies", info_booth_short: "Booth: N0676, Hall 1",
+                h1_title: "Robot Dog", h1_desc: "Autonomous navigation with thermal sensing for cleanroom monitoring.",
+                h2_title: "FOPLP EFEM", h2_desc: "Next-gen high-precision wafer handling robot for advanced packaging.",
+                h3_title: "AI O&M Platform", h3_desc: "Predictive maintenance via big data, reducing downtime by 40%.",
+                h4_title: "Mirle Gearbox", h4_desc: "Core robotic components, MIT-developed high-precision motion cores.",
+                live_demo: "LIVE: Every Hour", tag_dynamic: "Live Demo", tag_software: "Software Area", tag_component: "Core Components",
+                sol_main_title: "Integrated Solutions", tab_foplp: "Adv. Pkg", tab_ai: "AI Mfg", tab_robot: "Robotics", btn_watch_yt: "Watch on YouTube",
+                partners_title: "Mirle Group Ecosystem", p1_name: "Main Drive", p2_name: "HYE TECH", p3_name: "Tansimo Robotic", p4_name: "Origtek", p5_name: "7ADrones",
+                info_boothtitle: "Exhibition Info",info_title: "Nangang Exhibition Guide", info_location_name: "Taipei Nangang Hall 1, 4F", info_address: "No. 1, Jingmao 2nd Rd., Taipei", info_time: "2026/09/02 - 09/04", info_booth: "Booth No.: N0676", info_zone: "Visit Mirle Group Booth.",
+                info_map_label: "LOCATION", info_map_name: "TaiNEX 1",
+                info_mrt_title: "MRT (Metro)", info_mrt_desc: "Take Bannan or Wenhu line to 'Nangang Exhibition Center', Exit 1.",
+                info_HSR_title: "HSR & Train", info_HSR_desc: "To 'Nangang Station' then transfer to MRT Bannan line (1 stop).",
+                info_bus_title: "Bus & Shuttle", info_bus_desc: "Multiple bus routes stop directly at the center. Free shuttles available.",
+                info_parking_title: "Driving & Parking", info_driving_desc: "Exit at Donghu/Neihu (Hwy 1) or Xintai 5th Rd (Hwy 3). 800 spaces.",
+                event_date_badge: "Semicon Exclusive", promo_title: "Exhibition Gift", promo_desc: "Visit our booth, complete the quiz (80+ pts) to get a Mirle Travel Bag!",
+                tag_limited: "Limited Quantity", step_1: "Visit Booth", step_2: "Scan Link", step_3: "Get Gift"
+            }
+        };
+        let currentLang = 'zh';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            
+            // 文字更新
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if (dict[key]) el.innerText = dict[key];
+            });
+
+            // 圖片 Src 更新 (LOGO 切換)
+            document.querySelectorAll('[data-t-src]').forEach(el => {
+                const key = el.getAttribute('data-t-src');
+                if (dict[key]) el.src = dict[key];
+            });
+
+            // 連結 Href 更新 (下載連結切換)
+            document.querySelectorAll('[data-t-href]').forEach(el => {
+                const key = el.getAttribute('data-t-href');
+                if (dict[key]) el.href = dict[key];
+            });
+
+            const activeTab = document.querySelector('.sol-tab.bg-blue-600')?.id?.replace('tab-', '') || 'foplp';
+            switchTab(activeTab);
+        }
+        const solutionData = {
+            zh: {
+                foplp: { 
+                    title: "FOPLP / CoWoS 先進封裝自動化", 
+                    desc: "針對大尺寸面板封裝（FOPLP）與晶圓級封裝（CoWoS）提供高潔淨度、高精度的 AMR 搬運與自動倉儲系統。", 
+                    list: ["震動抑制技術 < 0.05G", "Class 1 潔淨室相容性", "晶圓動態定位補償系統"],
+                    videoId: "8XHJGNxyzjc",
+                    thumb: "https://www.mirle.com.tw/upload/news_b/twL_news_25I18_uIzJjga6iC.png"
+                },
+                ai: { 
+                    title: "AI 智慧維運與大數據分析", 
+                    desc: "利用 AI 演算法進行設備健康度預測，將傳統『故障後維修』轉化為『預測性維護』。", 
+                    list: ["即時異常偵測與告警", "數位孿生（Digital Twin）模擬", "能源管理優化建議"],
+                    videoId: "dQw4w9WgXcQ",
+                    thumb: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000"
+                },
+                robot: { 
+                    title: "高效能工業機器人整合", 
+                    desc: "整合盟英高精密減速機，實現生產線靈活配置與高精度運動控制。", 
+                    list: ["重載型 AMR 搬運模組", "視覺導引快速抓取系統", "人機協作安全防護技術"],
+                    videoId: "dQw4w9WgXcQ",
+                    thumb: "https://www.mirle.com.tw/upload/news_b/twL_news_24D19_uqRelVmTy5.png"
+                }
+            },
+            en: {
+                foplp: { title: "FOPLP / CoWoS Adv. Packaging", desc: "Providing high-cleanliness AMR handling and automated storage for FOPLP/CoWoS.", list: ["Vibration control < 0.05G", "Cleanroom Compliance", "Dynamic Alignment"], videoId: "8XHJGNxyzjc", thumb: "https://www.mirle.com.tw/upload/news_b/twL_news_25I18_uIzJjga6iC.png" },
+                ai: { title: "AI O&M and Analytics", desc: "Predict equipment health using AI algorithms, moving from reactive to predictive maintenance.", list: ["Real-time Anomaly Detection", "Digital Twin Simulation", "Energy Insights"], videoId: "dQw4w9WgXcQ", thumb: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" },
+                robot: { title: "Robotic Integration", desc: "Integrating Mirle Gearboxes for flexible production lines and high-precision motion control.", list: ["Heavy-duty AMR", "Vision-guided Picking", "Collaborative Safety"], videoId: "dQw4w9WgXcQ", thumb: "https://www.mirle.com.tw/upload/news_b/twL_news_24D19_uqRelVmTy5.png" }
+            }
+        };
+
+        function switchTab(id) {
+            document.querySelectorAll('.sol-tab').forEach(btn => btn.classList.remove('bg-blue-600', 'border-blue-600', 'text-white'));
+            document.getElementById('tab-' + id).classList.add('bg-blue-600', 'border-blue-600', 'text-white');
+            
+            const data = solutionData[currentLang][id];
+            
+            // 更新文字內容
+            document.getElementById('sol-title').innerText = data.title;
+            document.getElementById('sol-desc').innerText = data.desc;
+            const listEl = document.getElementById('sol-list');
+            listEl.innerHTML = data.list.map(item => `<li class="flex items-center gap-4 text-sm md:text-base"><i data-lucide="check-circle" class="w-5 h-5 text-blue-500"></i> ${item}</li>`).join('');
+            
+            // 更新縮圖與備援連結
+            document.getElementById('sol-thumb').src = data.thumb;
+            document.getElementById('sol-external-link').href = `https://www.youtube.com/watch?v=${data.videoId}`;
+
+            // 重置影片載入狀態
+            document.getElementById('video-placeholder').classList.remove('hidden');
+            document.getElementById('iframe-container').classList.add('hidden');
+            document.getElementById('iframe-container').innerHTML = '';
+
+            lucide.createIcons();
+        }
+
+        function playVideo() {
+            const activeId = document.querySelector('.sol-tab.bg-blue-600').id.replace('tab-', '');
+            const videoId = solutionData[currentLang][activeId].videoId;
+            const origin = window.location.origin === 'null' ? '*' : window.location.origin;
+            
+            // 改用 youtube-nocookie.com 提升相容性
+            const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&enablejsapi=1&origin=${encodeURIComponent(origin)}&rel=0&modestbranding=1`;
+            
+            document.getElementById('video-placeholder').classList.add('hidden');
+            const container = document.getElementById('iframe-container');
+            container.classList.remove('hidden');
+            container.innerHTML = `<iframe src="${embedUrl}" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="w-full h-full rounded-3xl"></iframe>`;
+        }
+
+        lucide.createIcons();
+        switchTab('foplp');
+
+        const targetDate = new Date("September 2, 2026 10:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const gap = targetDate - now;
+            const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+            document.getElementById("days").innerText = Math.floor(gap / day);
+            document.getElementById("hours").innerText = Math.floor((gap % day) / hour);
+            document.getElementById("mins").innerText = Math.floor((gap % hour) / minute);
+            document.getElementById("secs").innerText = Math.floor((gap % minute) / second);
+        }, 1000);
+
+        function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); }
+        function handleSubmit(e) { e.preventDefault(); document.getElementById('successMsg').classList.remove('hidden'); setTimeout(() => { toggleModal('downloadModal'); document.getElementById('successMsg').classList.add('hidden'); }, 2000); }
+        function handleInquirySubmit(e) { e.preventDefault(); document.getElementById('inquirySuccess').classList.remove('hidden'); e.target.reset(); setTimeout(() => { document.getElementById('inquirySuccess').classList.add('hidden'); }, 5000); }
+    </script>
+</body>
+</html>
